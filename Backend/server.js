@@ -21,6 +21,7 @@ for (const key of ['MONGO_URI', 'JWT_SECRET']) {
 }
 
 const app = express();
+app.use(express.static("./public"));
 const origins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',');
 
 app.use(helmet());
